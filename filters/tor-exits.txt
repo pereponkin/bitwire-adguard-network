@@ -631,6 +631,7 @@
 74.208.77.132$network
 74.208.79.7$network
 74.208.192.81$network
+76.13.125.20$network
 77.48.28.193$network
 77.48.28.204$network
 77.48.28.237$network
@@ -2513,7 +2514,6 @@
 [2a00:1b88:4::4]$network
 [2a00:1dc0:caff:73::a568]$network
 [2a00:1dc0:caff:90::b3de]$network
-[2a00:1dc0:caff:cc::ba58]$network
 [2a00:1dc0:caff:f4::bad5]$network
 [2a00:1dc0:caff:138::94d2]$network
 [2a00:63c1:c:14::2]$network
@@ -2538,6 +2538,7 @@
 [2a02:418:6017::147]$network
 [2a02:418:6017::148]$network
 [2a02:ec0:209:10::4]$network
+[2a02:4780:4:b4f0::1]$network
 [2a02:8010:677e:f9d0:215:5dff:fe01:210c]$network
 [2a02:c204:2195:2012::1]$network
 [2a02:c207:2322:2757::1]$network
