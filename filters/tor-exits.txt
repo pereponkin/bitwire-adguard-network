@@ -661,6 +661,7 @@
 81.235.248.94$network
 82.25.34.95$network
 82.39.155.146$network
+82.39.155.148$network
 82.39.155.191$network
 82.68.49.227$network
 82.71.108.163$network
@@ -2017,7 +2018,6 @@
 [2001:67c:289c:4::131]$network
 [2001:67c:289c:4::132]$network
 [2001:9b0:25f:f000::20e]$network
-[2001:bc8:1600:1:208:a2ff:fe0c:8a4e]$network
 [2001:bc8:1640:3ac:dc00:ff:fe16:f9b9]$network
 [2001:bc8:1640:317d:dc00:ff:fe39:7bb3]$network
 [2001:bc8:6010:201:ae1f:6bff:fe27:3004]$network
@@ -2046,6 +2046,7 @@
 [2400:d320:2202:5765::1]$network
 [2402:1f00:8000:239::]$network
 [2402:1f00:8100:400::9]$network
+[2407:3640:2207:8882::1]$network
 [240d:c000:f001:e100:8e26:2d02:1878:0]$network
 [2600:3c00::f03c:95ff:fe5d:8f00]$network
 [2600:3c03::f03c:95ff:fe5d:562]$network
