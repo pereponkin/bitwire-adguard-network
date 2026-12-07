@@ -519,7 +519,6 @@
 120.53.19.157$network
 120.55.3.157$network
 120.55.93.58$network
-120.55.246.213$network
 120.76.202.116$network
 121.4.38.18$network
 121.4.76.54$network
