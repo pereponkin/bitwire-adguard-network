@@ -42,7 +42,6 @@
 8.140.239.162$network
 8.146.227.247$network
 8.148.4.65$network
-8.148.201.210$network
 8.152.2.86$network
 8.152.212.104$network
 8.156.69.157$network
@@ -88,14 +87,12 @@
 36.138.84.183$network
 36.140.162.173$network
 36.255.97.162$network
-38.14.248.138$network
 38.47.122.34$network
 38.54.61.225$network
 38.54.89.235$network
 38.54.112.234$network
 38.54.115.233$network
 38.54.117.107$network
-38.76.164.56$network
 38.76.169.75$network
 38.76.183.197$network
 38.76.190.87$network
