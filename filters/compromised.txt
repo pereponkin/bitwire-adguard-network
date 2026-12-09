@@ -102,8 +102,6 @@
 27.79.44.35$network
 27.79.44.162$network
 27.79.44.255$network
-27.79.45.135$network
-27.79.45.159$network
 27.79.45.215$network
 27.79.46.66$network
 27.79.46.67$network
@@ -149,7 +147,6 @@
 35.206.164.189$network
 35.206.167.114$network
 35.206.169.253$network
-35.206.172.81$network
 35.206.174.128$network
 35.206.176.1$network
 35.206.177.22$network
@@ -172,13 +169,11 @@
 35.210.23.177$network
 35.210.24.13$network
 35.210.29.250$network
-35.210.31.160$network
 35.210.36.43$network
 35.210.37.166$network
 35.210.45.240$network
 35.210.47.104$network
 35.210.48.37$network
-35.210.53.157$network
 35.210.54.245$network
 35.210.57.153$network
 35.210.61.208$network
@@ -217,14 +212,12 @@
 35.210.160.81$network
 35.210.166.45$network
 35.210.167.3$network
-35.210.172.21$network
 35.210.174.30$network
 35.210.176.28$network
 35.210.178.145$network
 35.210.183.74$network
 35.210.184.1$network
 35.210.184.237$network
-35.210.190.56$network
 35.210.193.11$network
 35.210.194.202$network
 35.210.198.246$network
@@ -238,7 +231,6 @@
 35.210.212.188$network
 35.210.216.67$network
 35.210.216.203$network
-35.210.218.170$network
 35.210.220.9$network
 35.210.228.188$network
 35.210.229.50$network
@@ -841,7 +833,6 @@
 103.207.9.246$network
 103.214.174.245$network
 103.215.187.144$network
-103.239.52.43$network
 103.243.27.155$network
 103.244.245.254$network
 103.248.120.6$network
@@ -849,7 +840,6 @@
 104.28.233.73$network
 104.46.209.135$network
 104.129.54.73$network
-104.131.86.63$network
 104.143.77.9$network
 104.194.154.196$network
 104.199.176.250$network
@@ -895,7 +885,6 @@
 112.28.234.158$network
 112.54.142.215$network
 112.151.168.124$network
-112.161.27.117$network
 112.161.75.207$network
 112.217.188.122$network
 112.219.151.50$network
@@ -930,7 +919,6 @@
 116.99.172.3$network
 116.99.172.160$network
 116.99.173.142$network
-116.99.174.201$network
 116.99.175.51$network
 116.110.0.49$network
 116.110.4.181$network
@@ -953,7 +941,6 @@
 116.118.6.157$network
 117.2.125.84$network
 117.6.44.221$network
-117.50.208.104$network
 117.72.34.79$network
 117.137.24.4$network
 117.205.74.36$network
