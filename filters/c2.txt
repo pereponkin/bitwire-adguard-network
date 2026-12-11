@@ -9,6 +9,7 @@
 ! Expires: 2 hours
 1.12.253.219$network
 1.13.141.229$network
+1.14.181.139$network
 1.14.217.176$network
 1.14.219.84$network
 1.14.227.23$network
@@ -67,6 +68,7 @@
 20.109.163.207$network
 20.187.120.42$network
 23.27.143.19$network
+23.95.41.58$network
 23.95.170.223$network
 23.132.164.13$network
 23.141.12.111$network
@@ -113,7 +115,6 @@
 39.97.57.155$network
 39.100.66.238$network
 39.100.88.189$network
-39.101.78.48$network
 39.102.125.11$network
 39.103.91.52$network
 39.105.200.188$network
@@ -518,6 +519,7 @@
 121.5.27.17$network
 121.43.152.104$network
 121.43.181.37$network
+121.127.33.195$network
 121.196.109.255$network
 122.10.25.26$network
 122.10.49.137$network
@@ -623,6 +625,8 @@
 154.37.214.22$network
 154.37.218.73$network
 154.38.114.115$network
+154.39.242.148$network
+154.39.242.153$network
 154.83.12.132$network
 154.91.85.44$network
 154.94.224.35$network
@@ -683,7 +687,6 @@
 167.86.70.217$network
 167.179.67.162$network
 167.179.76.179$network
-168.222.97.93$network
 169.58.82.229$network
 169.58.121.189$network
 169.239.128.43$network
@@ -794,7 +797,6 @@
 222.186.135.93$network
 222.255.215.42$network
 222.255.215.127$network
-223.26.59.226$network
 223.109.142.7$network
 223.166.30.24$network
 223.166.31.185$network
