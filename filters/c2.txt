@@ -8,7 +8,6 @@
 ! License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)
 ! Expires: 2 hours
 1.12.253.219$network
-1.13.141.229$network
 1.14.181.139$network
 1.14.217.176$network
 1.14.219.84$network
@@ -55,7 +54,6 @@
 8.163.98.217$network
 8.166.128.186$network
 8.212.181.6$network
-8.218.224.15$network
 8.219.76.168$network
 8.219.78.159$network
 8.219.134.47$network
@@ -152,6 +150,7 @@
 43.139.173.26$network
 43.139.239.108$network
 43.140.219.182$network
+43.142.104.184$network
 43.142.137.169$network
 43.143.38.95$network
 43.143.145.187$network
@@ -175,7 +174,6 @@
 45.87.53.6$network
 45.130.147.87$network
 45.144.136.97$network
-45.151.101.97$network
 45.152.65.240$network
 45.153.34.79$network
 45.154.12.150$network
@@ -662,7 +660,6 @@
 165.154.68.30$network
 165.154.225.239$network
 167.17.47.252$network
-167.71.233.187$network
 167.86.70.217$network
 167.179.67.162$network
 167.179.76.179$network
@@ -753,7 +750,6 @@
 206.237.4.140$network
 206.237.4.234$network
 207.56.226.75$network
-207.56.229.234$network
 207.148.68.118$network
 207.180.205.155$network
 207.180.236.247$network

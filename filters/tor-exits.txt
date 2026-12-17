@@ -1326,6 +1326,7 @@
 185.100.85.24$network
 185.100.85.25$network
 185.100.85.132$network
+185.100.86.140$network
 185.100.87.41$network
 185.100.87.136$network
 185.100.87.140$network
@@ -3046,7 +3047,6 @@
 [2a13:c8c4:5a4::1]$network
 [2a14:7c0:1002:1128::]$network
 [2a14:7c0:1002:1973::]$network
-[2a14:7c0:1002:1d40::]$network
 [2a14:1ec7:f710:eb44::1]$network
 [2a14:1ec7:f740:7::a]$network
 [2a14:6781:300:43::1]$network
