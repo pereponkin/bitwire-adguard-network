@@ -2658,7 +2658,6 @@
 [2a00:da00:f460:f800::1]$network
 [2a01:4f8:173:1763:73da:a392:c19b:9aa3]$network
 [2a01:4f8:1c1b:65d::1]$network
-[2a01:4f9:2b:75d::124:148]$network
 [2a01:5e0:36:c311::1]$network
 [2a01:5e0:36:cf2a::1]$network
 [2a01:6560:0:102::103:10]$network
@@ -2979,7 +2978,6 @@
 [2a0e:bfc0:0:f::4558:4954]$network
 [2a0e:bfc0:0:1c::426a]$network
 [2a0e:bfc0:0:34::4378]$network
-[2a0e:bfc2:0:1b::1]$network
 [2a0e:bfc2:0:3f::9473]$network
 [2a0e:bfc7::216:3cff:fe6f:c4ca]$network
 [2a0e:bfc7::b6b5:2fff:fe6a:84bc]$network
