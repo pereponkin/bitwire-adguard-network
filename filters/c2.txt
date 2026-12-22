@@ -178,7 +178,6 @@
 45.192.248.45$network
 45.194.17.39$network
 45.195.8.27$network
-45.202.1.194$network
 45.207.8.36$network
 45.207.192.190$network
 45.207.199.148$network
@@ -206,6 +205,7 @@
 47.94.162.43$network
 47.94.224.229$network
 47.95.201.24$network
+47.99.93.43$network
 47.100.16.83$network
 47.101.51.235$network
 47.101.172.178$network
@@ -275,7 +275,6 @@
 66.151.35.112$network
 67.219.102.244$network
 68.64.176.76$network
-68.64.176.172$network
 68.64.178.130$network
 68.64.181.124$network
 68.64.183.64$network
@@ -289,7 +288,6 @@
 79.175.189.207$network
 80.78.19.126$network
 80.87.102.161$network
-81.69.253.132$network
 81.70.21.163$network
 81.70.21.248$network
 81.71.20.155$network
