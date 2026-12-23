@@ -1285,6 +1285,7 @@
 179.43.182.232$network
 180.149.44.111$network
 180.149.44.204$network
+180.149.45.204$network
 180.150.226.99$network
 185.11.139.198$network
 185.22.174.246$network
@@ -1562,6 +1563,7 @@
 185.244.192.184$network
 185.246.84.179$network
 185.246.128.161$network
+185.246.130.62$network
 185.246.188.73$network
 185.246.188.74$network
 185.246.188.85$network
@@ -2048,6 +2050,7 @@
 217.154.92.188$network
 217.156.49.33$network
 217.182.75.199$network
+217.216.113.161$network
 220.135.36.173$network
 [2001:620:20d0::23]$network
 [2001:620:20d0::24]$network
@@ -2129,6 +2132,7 @@
 [2402:1f00:8100:400::9]$network
 [2402:a7c0:3003:113:1c00:30ff:fe00:b29]$network
 [2407:3640:2207:8882::1]$network
+[2407:3640:2386:6251::1]$network
 [2600:3c00::f03c:91ff:fe73:f9ba]$network
 [2600:3c00::f03c:95ff:fe5d:8f00]$network
 [2600:3c03::f03c:95ff:fe5d:562]$network
@@ -2700,7 +2704,6 @@
 [2a03:4000:1d:b7a:782f:17ff:fef0:a708]$network
 [2a03:4000:1e:81:c835:7dff:fe90:3ed5]$network
 [2a03:4000:1e:7d4:84fb:5fff:fef3:9d56]$network
-[2a03:4000:1e:1f92:94be:c9ff:fe44:973c]$network
 [2a03:4000:21:8a8:dead:beef:ca1f:1337]$network
 [2a03:4000:27:36:c813:6dff:fe0e:b93e]$network
 [2a03:4000:27:6f8:e466:27ff:fe82:1b2a]$network

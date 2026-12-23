@@ -310,6 +310,7 @@
 85.189.41.157$network
 87.107.191.39$network
 88.119.174.86$network
+89.39.66.235$network
 89.116.210.28$network
 91.92.42.118$network
 91.92.47.99$network
