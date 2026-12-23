@@ -2413,7 +2413,6 @@
 [2605:6f02:2000:55::2d42:8afa]$network
 [2605:6f02:2000:55::4f66:621a]$network
 [2605:6f02:2000:55::771f:7a57]$network
-[2605:6f02:2000:55::db79:f09d]$network
 [2605:6f02:2000:56::7686:273c]$network
 [2605:6f02:2000:56::aae8:25ad]$network
 [2605:6f02:2000:56::db98:a9a7]$network
@@ -2704,10 +2703,10 @@
 [2a03:4000:1d:b7a:782f:17ff:fef0:a708]$network
 [2a03:4000:1e:81:c835:7dff:fe90:3ed5]$network
 [2a03:4000:1e:7d4:84fb:5fff:fef3:9d56]$network
+[2a03:4000:1e:1f92:94be:c9ff:fe44:973c]$network
 [2a03:4000:21:8a8:dead:beef:ca1f:1337]$network
 [2a03:4000:27:36:c813:6dff:fe0e:b93e]$network
 [2a03:4000:27:6f8:e466:27ff:fe82:1b2a]$network
-[2a03:4000:28:1e8::69]$network
 [2a03:4000:2b:66e:dead:beef:ca1f:1337]$network
 [2a03:4000:37:3:e842:2ff:feb9:c49c]$network
 [2a03:4000:58:7d:de1:ea7:dead:beef]$network
@@ -2765,7 +2764,6 @@
 [2a06:1700:0:47::166]$network
 [2a06:1700:0:50::11]$network
 [2a06:1700:0:1c1::1902:38d4]$network
-[2a06:1700:1:43::efa:fee4]$network
 [2a06:1700:1:f5::a788:7d8]$network
 [2a06:1700:1:108::b829:eee2]$network
 [2a06:1700:2:22e::8292:61f8]$network
