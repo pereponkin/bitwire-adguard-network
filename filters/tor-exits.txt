@@ -689,6 +689,7 @@
 85.155.15.171$network
 85.155.15.220$network
 85.208.139.110$network
+85.253.177.26$network
 86.54.28.49$network
 87.101.92.171$network
 87.106.76.226$network
@@ -1369,6 +1370,7 @@
 185.191.239.172$network
 185.193.52.180$network
 185.195.71.244$network
+185.205.194.24$network
 185.207.107.130$network
 185.207.107.216$network
 185.212.226.76$network
@@ -2757,7 +2759,6 @@
 [2a06:1700:0:12::3]$network
 [2a06:1700:0:12::4]$network
 [2a06:1700:0:16::1]$network
-[2a06:1700:0:16::2]$network
 [2a06:1700:0:3c::1]$network
 [2a06:1700:0:47::166]$network
 [2a06:1700:0:50::11]$network
@@ -3027,6 +3028,7 @@
 [2a12:89c0:4:48f::1]$network
 [2a12:bec0:162:48a::]$network
 [2a12:bec4:1821:631::a]$network
+[2a12:bec4:1821:6b9::1]$network
 [2a12:bec4:1821:98c::1]$network
 [2a13:c8c4:5a4::1]$network
 [2a14:7c0:1002:1128::]$network
