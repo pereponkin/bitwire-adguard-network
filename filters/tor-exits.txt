@@ -1855,6 +1855,7 @@
 198.167.206.151$network
 198.167.206.157$network
 198.167.206.183$network
+198.167.206.212$network
 198.251.84.163$network
 198.251.84.237$network
 198.251.88.18$network
@@ -2703,6 +2704,7 @@
 [2a03:4000:21:8a8:dead:beef:ca1f:1337]$network
 [2a03:4000:27:36:c813:6dff:fe0e:b93e]$network
 [2a03:4000:27:6f8:e466:27ff:fe82:1b2a]$network
+[2a03:4000:28:1e8::69]$network
 [2a03:4000:2b:66e:dead:beef:ca1f:1337]$network
 [2a03:4000:37:3:e842:2ff:feb9:c49c]$network
 [2a03:4000:58:7d:de1:ea7:dead:beef]$network
