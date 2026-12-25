@@ -18,7 +18,6 @@
 1.92.135.168$network
 1.94.65.9$network
 1.94.100.198$network
-1.94.187.246$network
 1.117.74.144$network
 2.57.241.129$network
 3.67.103.205$network
