@@ -1857,6 +1857,7 @@
 198.144.178.155$network
 198.167.206.141$network
 198.167.206.151$network
+198.167.206.168$network
 198.167.206.183$network
 198.167.206.212$network
 198.251.84.163$network
@@ -2978,9 +2979,11 @@
 [2a0e:1d80:14:e316::1]$network
 [2a0e:1d80:17:6f8d::1]$network
 [2a0e:1d80:20:734c::1]$network
+[2a0e:97c0:3e3:460:1337:b02b:1337:3]$network
 [2a0e:97c0:3e3:460:1337:b03b:1337:4]$network
 [2a0e:97c0:3e3:460:1337:b04b:1337:5]$network
 [2a0e:97c0:3e3:460:1337:b05b:1337:6]$network
+[2a0e:97c0:3e3:460:1337:b10b:1337:8]$network
 [2a0e:97c0:713:20::1]$network
 [2a0e:bfc0:0:f::4558:4954]$network
 [2a0e:bfc0:0:1c::426a]$network
