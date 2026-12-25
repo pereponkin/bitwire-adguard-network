@@ -1058,6 +1058,7 @@
 147.90.234.116$network
 147.90.234.117$network
 147.90.234.118$network
+147.90.234.133$network
 147.90.234.159$network
 147.90.234.213$network
 147.90.234.214$network
@@ -2140,6 +2141,7 @@
 [2600:3c0b::f03c:95ff:fefa:bdff]$network
 [2602:2e5::104]$network
 [2602:f6f6:2:2634::1]$network
+[2602:f6f6:2:29c1::1]$network
 [2602:f6f6:2:3637::1]$network
 [2602:f6f6:2:40d8::1]$network
 [2602:f6f6:2:5c9c::1]$network
@@ -2402,7 +2404,6 @@
 [2605:6f01:2000:142::ec6d:7708]$network
 [2605:6f01:2000:148::78fa:61eb]$network
 [2605:6f01:2000:14a::4bdd:14cd]$network
-[2605:6f01:2000:164::fa05:cb2e]$network
 [2605:6f01:2000:172::6389:890a]$network
 [2605:6f01:2000:175::ede:f256]$network
 [2605:6f01:2000:1eb::cce0:2270]$network
@@ -2682,7 +2683,6 @@
 [2a01:7e00::f03c:94ff:fecc:b297]$network
 [2a01:e5c0:6241::2]$network
 [2a01:e940:0:249::1]$network
-[2a01:ecc0:1000:a100::2]$network
 [2a02:418:6017::147]$network
 [2a02:418:6017::148]$network
 [2a02:898:ab5e:9050::2]$network
@@ -2978,7 +2978,8 @@
 [2a0e:1d80:13:c999::1]$network
 [2a0e:1d80:14:e316::1]$network
 [2a0e:1d80:17:6f8d::1]$network
-[2a0e:1d80:20:734c::1]$network
+[2a0e:97c0:3e3:460:1337:b00b:1337:1]$network
+[2a0e:97c0:3e3:460:1337:b01b:1337:2]$network
 [2a0e:97c0:3e3:460:1337:b02b:1337:3]$network
 [2a0e:97c0:3e3:460:1337:b03b:1337:4]$network
 [2a0e:97c0:3e3:460:1337:b04b:1337:5]$network
