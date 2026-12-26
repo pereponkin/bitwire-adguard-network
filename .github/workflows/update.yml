@@ -8,17 +8,34 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: adguard-filter-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Test resilience with simulated source outages
+        run: python -m unittest discover -s scripts -p 'test_*.py' -v
+      - name: Restore validated source cache
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/adguard-source-cache
+          key: adguard-source-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            adguard-source-v1-
       - name: Generate filter
-        run: python scripts/update_filter.py
+        run: python scripts/update_filter.py --cache-dir "${{ runner.temp }}/adguard-source-cache"
       - name: Commit changes
+        if: github.ref == 'refs/heads/main'
         run: |
           git add filters/*.txt
           if git diff --cached --quiet; then
@@ -29,3 +46,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update bitwire outbound AdGuard filter"
           git push
+      - name: Save validated source cache
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/adguard-source-cache
+          key: adguard-source-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Simulate an actual configured source outage (isolated snapshot)
+        if: github.event_name == 'workflow_dispatch'
+        run: python scripts/smoke_outage.py --cache-dir "${{ runner.temp }}/adguard-source-cache"
