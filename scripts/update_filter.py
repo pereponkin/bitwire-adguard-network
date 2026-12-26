@@ -1,8 +1,10 @@
 """Convert bitwire's outbound IP list into AdGuard network rules."""
 
 import argparse
+import hashlib
 import ipaddress
 import sys
+import tempfile
 import time
 from http.client import IncompleteRead
 from pathlib import Path
@@ -146,7 +148,7 @@ def write_filter(path: Path, content: str) -> None:
     """Write a filter only when its contents change."""
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists() or path.read_text(encoding="utf-8") != content:
-        path.write_text(content, encoding="utf-8", newline="\n")
+        atomic_write(path, content)
 
 
 def convert(source: str) -> str:
@@ -154,38 +156,169 @@ def convert(source: str) -> str:
     return render(outbound_addresses(source), HEADER)
 
 
-def main() -> None:
-    """Fetch the current source and update the generated filter."""
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, help="Local source file for validation")
-    args = parser.parse_args()
+def atomic_write(path: Path, content: str) -> None:
+    """Replace a file atomically, so a failed write cannot corrupt its old contents."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n",
+                                     dir=path.parent, delete=False) as handle:
+        temporary = Path(handle.name)
+        try:
+            handle.write(content)
+            handle.close()
+            temporary.replace(path)
+        finally:
+            temporary.unlink(missing_ok=True)
 
-    source = args.input.read_text(encoding="utf-8") if args.input else fetch(SOURCE)
-    full = outbound_addresses(source)
-    write_filter(FILTERS / "bitwire-outbound.txt", render(full, HEADER))
-    print(f"Full filter: {len(full)} network rules")
 
-    if args.input:
-        return
+def cache_path(cache_dir: Path, url: str) -> Path:
+    return cache_dir / (hashlib.sha256(url.encode("utf-8")).hexdigest() + ".txt")
 
+
+def read_bounded(path: Path) -> str:
+    with path.open("rb") as handle:
+        data = handle.read(MAX_SOURCE_BYTES + 1)
+    if len(data) > MAX_SOURCE_BYTES:
+        raise ValueError(f"Cached source exceeds size limit: {path}")
+    return data.decode("utf-8")
+
+
+def load_source(url, parser, cache_dir, downloader):
+    """Return validated addresses and provenance: fresh, cached, or missing."""
+    path = cache_path(cache_dir, url)
+    try:
+        raw = downloader(url)
+        addresses = parser(raw)
+    except (RuntimeError, ValueError, OSError, IncompleteRead) as error:
+        print(f"WARNING source failed: {url}: {error}", flush=True)
+    else:
+        try:
+            if not path.exists() or read_bounded(path) != raw:
+                atomic_write(path, raw)
+        except (OSError, ValueError) as error:
+            # An invalid existing cache can be replaced by the validated response.
+            try:
+                atomic_write(path, raw)
+            except OSError as write_error:
+                print(f"WARNING cache write failed: {url}: {write_error}", flush=True)
+        print(f"FRESH {url}: {len(addresses)} addresses", flush=True)
+        return addresses, "fresh"
+
+    try:
+        addresses = parser(read_bounded(path))
+    except (OSError, ValueError) as error:
+        print(f"MISSING {url}: no valid cache ({error})", flush=True)
+        return set(), "missing"
+    print(f"CACHED {url}: {len(addresses)} addresses", flush=True)
+    return addresses, "cached"
+
+
+def published_addresses(path: Path, header: str, minimum: int = 0):
+    """Load only our own exact-IP rule format for last-published fallback."""
+    try:
+        raw = read_bounded(path)
+        if not raw.startswith(header):
+            raise ValueError("unexpected filter header")
+        addresses = set()
+        for line in raw[len(header):].splitlines():
+            if not line:
+                continue
+            if not line.endswith("$network"):
+                raise ValueError(f"invalid published rule: {line}")
+            value = line.removesuffix("$network")
+            if value.startswith("[") and value.endswith("]"):
+                value = value[1:-1]
+            addresses.add(ipaddress.ip_address(value))
+            if len(addresses) > MAX_ADDRESSES:
+                raise ValueError("too many published rules")
+        if len(addresses) < minimum:
+            raise ValueError("too few published rules")
+        return addresses
+    except (OSError, ValueError) as error:
+        print(f"WARNING no valid published fallback: {path}: {error}", flush=True)
+        return None
+
+
+def category_header(title, urls):
+    return (
+        f"! Title: bitwire outbound — {title}\n"
+        f"! Description: Source-based subset of bitwire-it/ipblocklist outbound.txt.\n"
+        f"! Homepage: https://github.com/bitwire-it/ipblocklist\n"
+        f"! Source: {SOURCE}\n"
+        + "".join(f"! Category source: {url}\n" for url in urls)
+        + "! License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)\n"
+        + "! Expires: 2 hours\n"
+    )
+
+
+def update_filters(filters: Path, cache_dir: Path, downloader=fetch):
+    """Update independent categories; never publish an unvalidated feed."""
+    full_path = filters / "bitwire-outbound.txt"
+    full, full_status = load_source(SOURCE, outbound_addresses, cache_dir, downloader)
+    if full_status != "fresh":
+        # The published full list can be newer than a restored Actions cache.
+        previous = published_addresses(full_path, HEADER, minimum=1000)
+        if previous is not None:
+            full = previous
+            full_status = "published"
+        elif not full:
+            raise RuntimeError("No valid outbound list (live, cached or published); cannot apply exclusions")
+    write_filter(full_path, render(full, HEADER))
+    print(f"Full filter: {len(full)} network rules ({full_status})", flush=True)
+
+    result = {}
     for name, (title, urls) in CATEGORIES.items():
         addresses = set()
+        states = []
         for url in urls:
-            addresses.update(category_addresses(fetch(url), url))
+            source, status = load_source(
+                url, lambda raw: category_addresses(raw, url), cache_dir, downloader
+            )
+            addresses.update(source)
+            states.append(status)
         addresses.intersection_update(full)
+        path = filters / f"{name}.txt"
+        header = category_header(title, urls)
+        counts = ", ".join(f"{state}={states.count(state)}" for state in ("fresh", "cached", "missing"))
+        if "fresh" not in states:
+            previous = published_addresses(path, header)
+            if previous is not None:
+                # Preserve prior coverage except IPs now excluded by the aggregate.
+                addresses = previous & full
+                write_filter(path, render(addresses, header))
+                result[name] = "preserved"
+                print(f"PRESERVED {title}: {len(addresses)} network rules ({counts}); applied current exclusions", flush=True)
+                continue
         if not addresses:
-            raise ValueError(f"Category {name} has no addresses in the outbound list")
-        header = (
-            f"! Title: bitwire outbound — {title}\n"
-            f"! Description: Source-based subset of bitwire-it/ipblocklist outbound.txt.\n"
-            f"! Homepage: https://github.com/bitwire-it/ipblocklist\n"
-            f"! Source: {SOURCE}\n"
-            + "".join(f"! Category source: {url}\n" for url in urls)
-            + "! License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/)\n"
-            + "! Expires: 2 hours\n"
-        )
-        write_filter(FILTERS / f"{name}.txt", render(addresses, header))
-        print(f"{title}: {len(addresses)} network rules")
+            # An empty intersection is not evidence that a failing feed has no IPs.
+            previous = published_addresses(path, header)
+            if previous is not None:
+                addresses = previous & full
+                write_filter(path, render(addresses, header))
+                result[name] = "preserved"
+                print(f"PRESERVED {title}: {len(addresses)} network rules ({counts}); empty intersection", flush=True)
+            else:
+                result[name] = "skipped"
+                print(f"SKIPPED {title}: no usable addresses or valid previous filter ({counts})", flush=True)
+            continue
+        write_filter(path, render(addresses, header))
+        result[name] = "updated" if all(state == "fresh" for state in states) else "degraded"
+        print(f"{title}: {len(addresses)} network rules ({counts}; {result[name]})", flush=True)
+    return {"full": full_status, **result}
+
+
+def main() -> None:
+    """Fetch the current sources and update the generated filters."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=Path, help="Local source file for validation")
+    parser.add_argument("--cache-dir", type=Path, default=FILTERS.parent / ".source-cache",
+                        help="Directory holding the last validated response per source")
+    args = parser.parse_args()
+    if args.input:
+        full = outbound_addresses(args.input.read_text(encoding="utf-8"))
+        write_filter(FILTERS / "bitwire-outbound.txt", render(full, HEADER))
+        print(f"Full filter: {len(full)} network rules")
+        return
+    update_filters(FILTERS, args.cache_dir)
 
 
 if __name__ == "__main__":
