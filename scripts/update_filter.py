@@ -2,7 +2,11 @@
 
 import argparse
 import ipaddress
+import sys
+import time
+from http.client import IncompleteRead
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.request import urlopen
 
 
@@ -52,9 +56,28 @@ CATEGORIES = {
 
 
 def fetch(url: str) -> str:
-    """Download a bounded UTF-8 source list."""
-    with urlopen(url, timeout=60) as response:
-        data = response.read(MAX_SOURCE_BYTES + 1)
+    """Download a bounded UTF-8 source list, retrying transient failures."""
+    delays = (5, 15, 45)
+    for attempt in range(len(delays) + 1):
+        try:
+            with urlopen(url, timeout=60) as response:
+                data = response.read(MAX_SOURCE_BYTES + 1)
+            break
+        except HTTPError as error:
+            status = error.code
+            error.close()
+            if status not in {408, 429, 500, 502, 503, 504}:
+                raise RuntimeError(f"Download failed: {url}: {error}") from error
+            failure = error
+        except (URLError, TimeoutError, ConnectionError, IncompleteRead) as error:
+            failure = error
+
+        if attempt == len(delays):
+            raise RuntimeError(f"Download failed after {attempt + 1} attempts: {url}: {failure}") from failure
+        delay = delays[attempt]
+        print(f"Download attempt {attempt + 1} failed: {url}: {failure}; retrying in {delay}s", file=sys.stderr, flush=True)
+        time.sleep(delay)
+
     if len(data) > MAX_SOURCE_BYTES:
         raise ValueError(f"Source exceeds download size limit: {url}")
     return data.decode("utf-8")
