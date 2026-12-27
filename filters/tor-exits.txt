@@ -2404,7 +2404,6 @@
 [2605:6f01:2000:148::78fa:61eb]$network
 [2605:6f01:2000:14a::4bdd:14cd]$network
 [2605:6f01:2000:172::6389:890a]$network
-[2605:6f01:2000:175::ede:f256]$network
 [2605:6f01:2000:176::115f:95b6]$network
 [2605:6f01:2000:1eb::cce0:2270]$network
 [2605:6f02:2000:54::360c:8457]$network
@@ -3028,7 +3027,6 @@
 [2a12:89c0:3:60::1]$network
 [2a12:bec0:162:48a::]$network
 [2a12:bec4:1821:631::a]$network
-[2a12:bec4:1821:6b9::1]$network
 [2a12:bec4:1821:98c::1]$network
 [2a13:c8c4:5a4::1]$network
 [2a14:7c0:1002:1128::]$network
