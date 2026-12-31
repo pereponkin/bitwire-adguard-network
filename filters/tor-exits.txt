@@ -583,7 +583,6 @@
 62.72.47.105$network
 62.83.54.211$network
 62.83.158.107$network
-62.84.172.195$network
 62.133.45.2$network
 62.133.60.208$network
 62.169.23.158$network
@@ -796,7 +795,6 @@
 102.130.113.9$network
 102.130.117.167$network
 102.130.127.117$network
-102.135.10.34$network
 102.211.56.20$network
 102.211.56.103$network
 103.17.153.210$network
@@ -1051,7 +1049,6 @@
 142.249.174.14$network
 143.20.166.14$network
 143.20.185.77$network
-143.105.25.54$network
 143.110.247.195$network
 144.76.187.208$network
 144.126.133.74$network
@@ -1119,7 +1116,6 @@
 151.242.242.45$network
 152.32.206.127$network
 152.53.32.167$network
-152.53.55.140$network
 152.53.143.56$network
 152.53.150.12$network
 152.53.157.69$network
@@ -1868,7 +1864,6 @@
 198.98.62.158$network
 198.144.178.155$network
 198.167.206.151$network
-198.167.206.209$network
 198.167.206.247$network
 198.167.206.248$network
 198.251.84.163$network
@@ -2052,7 +2047,6 @@
 213.95.55.63$network
 213.95.149.22$network
 213.176.18.193$network
-213.210.4.3$network
 216.73.159.75$network
 216.73.159.101$network
 216.203.20.50$network
@@ -2396,7 +2390,6 @@
 [2605:6400:30:f78b::2]$network
 [2605:6400:30:f7ca::2]$network
 [2605:6400:30:f7fa::b00b:135]$network
-[2605:6400:30:f82f:1516:39ae:13ec:42ab]$network
 [2605:6400:30:f858:2704:73e1:7085:12ef]$network
 [2605:6400:30:f8b5:620c:dc25:c624:aafd]$network
 [2605:6400:30:f9dd:ecef:a3db:545c:76ee]$network
@@ -2985,7 +2978,7 @@
 [2a0c:5700:dc2:111:f21f:afff:fecf:d183]$network
 [2a0c:5700:3133:507:9e7b:4fff:fe4d:4813]$network
 [2a0c:5cc0:1:1::293c:1518]$network
-[2a0c:6a41:c13:1337::107]$network
+[2a0c:6a41:c13:1::107]$network
 [2a0c:e300:b:b::b]$network
 [2a0d:bbc7::f816:3eff:fe18:f410]$network
 [2a0d:bbc7::f816:3eff:fe72:95b6]$network
