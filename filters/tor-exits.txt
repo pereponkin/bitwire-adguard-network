@@ -62,6 +62,7 @@
 5.255.115.58$network
 5.255.115.66$network
 5.255.117.56$network
+5.255.118.36$network
 5.255.118.151$network
 5.255.118.218$network
 5.255.119.76$network
@@ -610,6 +611,7 @@
 66.183.173.29$network
 66.220.242.222$network
 67.217.244.5$network
+67.219.109.141$network
 68.183.200.189$network
 69.12.64.123$network
 69.12.72.56$network
@@ -690,6 +692,7 @@
 85.155.15.171$network
 85.155.15.220$network
 85.208.139.110$network
+85.214.100.39$network
 85.253.177.26$network
 86.54.28.49$network
 87.101.92.171$network
@@ -2134,6 +2137,7 @@
 [2400:8905:e001:10f::1337:c0de]$network
 [2400:d320:2202:5765::1]$network
 [2400:d320:2385:7141::1]$network
+[2401:c080:2000:111f:5400:4ff:fea3:9c02]$network
 [2402:1f00:8000:239::]$network
 [2402:1f00:8100:400::9]$network
 [2402:a7c0:3003:113:1c00:30ff:fe00:b29]$network
@@ -2675,6 +2679,7 @@
 [2a00:74a0:e000:1003::114]$network
 [2a00:99a0:0:1000::2]$network
 [2a00:da00:f460:f800::1]$network
+[2a01:238:437e:cb00:aefa:d0c8:6925:2942]$network
 [2a01:4f8:173:1763:73da:a392:c19b:9aa3]$network
 [2a01:5e0:36:c311::1]$network
 [2a01:5e0:36:cf2a::1]$network
@@ -2989,6 +2994,7 @@
 [2a0d:bbc7::f816:3eff:feef:f6be]$network
 [2a0d:c2c0:1:4::2]$network
 [2a0e:1d80:13:51e8::1]$network
+[2a0e:1d80:13:b6d5::1]$network
 [2a0e:1d80:13:c999::1]$network
 [2a0e:1d80:14:e316::1]$network
 [2a0e:1d80:17:6f8d::1]$network
