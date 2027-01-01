@@ -619,7 +619,6 @@
 69.12.83.6$network
 69.12.83.15$network
 69.12.83.131$network
-69.12.83.253$network
 69.163.77.166$network
 71.19.144.106$network
 72.5.43.62$network
@@ -643,6 +642,7 @@
 78.159.121.136$network
 78.159.131.103$network
 78.159.131.225$network
+79.99.78.99$network
 80.67.167.81$network
 80.67.172.162$network
 80.78.18.86$network
@@ -872,7 +872,6 @@
 103.193.179.233$network
 103.234.62.99$network
 103.234.62.220$network
-103.245.228.245$network
 103.253.24.18$network
 104.36.80.7$network
 104.167.241.4$network
@@ -1150,7 +1149,6 @@
 161.97.160.86$network
 161.129.68.162$network
 162.19.7.11$network
-162.208.127.115$network
 162.210.173.17$network
 162.216.18.62$network
 162.220.14.54$network
@@ -2014,7 +2012,6 @@
 205.185.116.34$network
 205.185.116.215$network
 205.185.117.149$network
-205.185.121.164$network
 205.185.121.170$network
 205.185.121.177$network
 205.185.123.93$network
@@ -2153,6 +2150,8 @@
 [2602:f6f6:2:29c1::1]$network
 [2602:f6f6:2:3637::1]$network
 [2602:f6f6:2:40d8::1]$network
+[2602:f6f6:2:5c9c::1]$network
+[2602:f6f6:2:5f59::1]$network
 [2602:f6f6:2:6c75::1]$network
 [2602:f6f6:2:7da0::1]$network
 [2602:f6f6:2:90f1::1]$network
@@ -2167,6 +2166,7 @@
 [2602:f6f6:2:d3cf::1]$network
 [2602:f6f6:2:dc17::1]$network
 [2602:f6f6:2:dee8::1]$network
+[2602:f6f6:2:e74f::1]$network
 [2602:f6f6:2:f2a8::1]$network
 [2602:f6f6:2:f64f::1]$network
 [2602:f6f6:2:fda9::1]$network
@@ -2708,6 +2708,7 @@
 [2a03:4000:6:102b:c457:f3ff:feb0:a6d0]$network
 [2a03:4000:6:d042:5440:88ff:fedd:4ae5]$network
 [2a03:4000:6:e047:6494:62ff:fe3f:85b8]$network
+[2a03:4000:13:7c3:dead:beef:ca1f:1337]$network
 [2a03:4000:17:a15:d4db:fbff:fef4:8b7b]$network
 [2a03:4000:1d:b7a:782f:17ff:fef0:a708]$network
 [2a03:4000:1e:81:c835:7dff:fe90:3ed5]$network
@@ -3036,10 +3037,11 @@
 [2a11:6100:0:103:3ab4:2398:df76:ea15]$network
 [2a11:6100:0:1959::]$network
 [2a11:6100:0:1af3::]$network
+[2a11:6100:0:1c0e::]$network
 [2a12:89c0:3:60::1]$network
+[2a12:bec0:68f:73a::]$network
 [2a12:bec4:1821:631::a]$network
 [2a13:c8c4:5a4::1]$network
-[2a14:7c0:1002:1128::]$network
 [2a14:7c0:1002:1973::]$network
 [2a14:1ec7:f710:eb44::1]$network
 [2a14:1ec7:f740:7::a]$network
